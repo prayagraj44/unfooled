@@ -1,0 +1,255 @@
+---
+/* A made-up shop page in a frame, with the real extension running in it. See scripts/demo.ts. */
+import { content } from "../lib/content";
+const { demo, patterns } = content;
+---
+
+<section id="demo" class="on-field">
+  <div class="wrap">
+  <i class="stroke one" aria-hidden="true"></i>
+  <i class="stroke two" aria-hidden="true"></i>
+  <h2 class="sr-only">{demo.title}</h2>
+  <div class="stage">
+    <label class="main glass">
+      <span>
+        <strong>{demo.switch}</strong>
+        <small id="summary" role="status" data-on={demo.on}>{demo.off}</small>
+      </span>
+      <input type="checkbox" class="switch" id="main" disabled />
+    </label>
+    <div class="window glass"><iframe id="shop" src="/demo/index.html" title={demo.frame} height="1150"></iframe></div>
+    <div class="list glass">
+      <h3>{demo.listTitle}</h3>
+      <ul>
+        {
+          patterns.map(({ id, name, example, why, fixed }) => (
+            <li>
+              <label>
+                <span>
+                  <span class="name">{name}</span>
+                  <b class:list={["tag", fixed && "fixed"]}>
+                    <span class="sr-only">{fixed ? demo.fixed : demo.marked} </span>
+                    <span data-count={id} />
+                  </b>
+                  <small>{example}</small>
+                  <small>{why}</small>
+                </span>
+                <input type="checkbox" class="switch" data-pattern={id} checked disabled />
+              </label>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="legend">
+        <span><b class="tag fixed"></b> {demo.fixed}</span>
+        <span><b class="tag"></b> {demo.marked}</span>
+      </p>
+    </div>
+  </div>
+  <p class="caption">{demo.caption}</p>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    background: var(--field);
+    overflow-x: clip;
+  }
+  .wrap {
+    position: relative;
+    isolation: isolate;
+  }
+  /* Two of the extension's brush strokes, large, so that the glass has something to show. */
+  .stroke {
+    position: absolute;
+    z-index: -1;
+    width: 46rem;
+    height: 15rem;
+    background: var(--stroke-1);
+    mask: url("/brush-medium.svg") 0 0 / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  .one {
+    top: 1rem;
+    right: -12rem;
+    rotate: -14deg;
+  }
+  .two {
+    top: 44rem;
+    right: -16rem;
+    height: 10rem;
+    background: var(--stroke-2);
+    rotate: -9deg;
+  }
+  .stage {
+    display: grid;
+    grid-template: "shop main" auto "shop list" 1fr / minmax(0, 1fr) 20.5rem;
+    gap: 1rem 1.25rem;
+  }
+  .window {
+    grid-area: shop;
+    align-self: start;
+    padding: 0.625rem;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 0.875rem;
+    background: #fff;
+    color-scheme: light;
+  }
+  .main {
+    grid-area: main;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+  }
+  .main strong {
+    display: block;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+  .main small {
+    min-height: 2.7em;
+  }
+  .list {
+    grid-area: list;
+    align-self: start;
+    padding: 1.1rem 1.25rem 1rem;
+  }
+  small {
+    display: block;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+  li label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block: 0.65rem;
+    cursor: pointer;
+  }
+  .name {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .tag {
+    display: inline-block;
+    min-width: 0.625rem;
+    height: 0.625rem;
+    margin-left: 0.3rem;
+    border-radius: 1rem;
+    background: var(--marked);
+    color: var(--on-mark);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2rem;
+    text-align: center;
+  }
+  .tag:has([data-count]:not(:empty)) {
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding-inline: 0.35rem;
+  }
+  .tag.fixed {
+    background: var(--fixed);
+  }
+  .legend {
+    display: flex;
+    gap: 1.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .legend .tag {
+    margin: 0 0.25rem 0 0;
+  }
+  .caption {
+    margin-top: 1rem;
+    max-width: 44rem;
+    color: var(--on-field-muted);
+    font-size: 0.9375rem;
+  }
+
+  .switch {
+    appearance: none;
+    flex: none;
+    width: 2.75rem;
+    height: 1.625rem;
+    margin: 0;
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.24);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.25);
+    cursor: inherit;
+    transition: background-color 0.3s var(--ease);
+  }
+  .switch::before {
+    content: "";
+    display: block;
+    width: 1.375rem;
+    height: 1.375rem;
+    margin: 0.125rem;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #ece8f3);
+    box-shadow: 0 2px 5px rgb(0 0 0 / 0.3);
+    transition: translate 0.35s var(--ease);
+  }
+  .switch:checked {
+    background: var(--switch-on);
+  }
+  .switch:checked::before {
+    translate: 1.125rem;
+  }
+  .switch:focus-visible {
+    border-radius: 1rem;
+  }
+
+  @media (max-width: 40rem) {
+    .window {
+      padding: 0.375rem;
+    }
+    .window,
+    .main,
+    .list {
+      margin-inline: -0.5rem;
+    }
+  }
+  @media (max-width: 62rem) {
+    .stage {
+      grid-template: "main" auto "shop" auto "list" auto / minmax(0, 1fr);
+    }
+    .main {
+      position: sticky; /* the switch stays in reach while the page scrolls past */
+      --dim: 0.42;
+      --glass: rgb(38 20 66 / 0.56);
+      top: 0.5rem;
+      z-index: 1;
+    }
+    .main small {
+      min-height: 0;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 62rem) {
+    .list ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 2.5rem;
+    }
+    li + li:nth-child(2) {
+      border-top: 0;
+    }
+  }
+</style>
+
+<script src="../scripts/demo.ts"></script>

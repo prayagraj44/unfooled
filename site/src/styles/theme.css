@@ -1,0 +1,64 @@
+/*
+ * Colour and font roles. Components use only these, so a new look is a change to this file.
+ * The palette is Unfooled's own: the icon's deep purple and amber, the logo's violet,
+ * and the lilac and green strokes the extension paints on a page.
+ */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f5f4f7, #120820);
+  --surface: light-dark(#ffffff, #211235);
+  --ink: light-dark(#17111f, #f6f1ff);
+  --muted: light-dark(#5b5367, #b9acd0);
+  --line: light-dark(#d9d4e2, #3c2a57);
+  --link: light-dark(#5f3bfb, #ffc726);
+
+  /* The deep field behind the first screen and the footer, the same in both themes. */
+  --field: #1a0d2d;
+  --on-field: #ffe9a8;
+  --on-field-muted: #cbbfe0;
+  --accent: #ffc726;
+  --on-accent: #1a0d2d;
+
+  --marked: #d0baff;
+  --fixed: #a5e8b6;
+  --on-mark: #17111f;
+  --switch-on: #7c5cff;
+
+  /* Smoked glass, as in the extension's own panel. It always sits on the deep field or passes
+     over the page, so it stays dark enough for light text in both themes. */
+  --glass: rgb(38 20 66 / 0.5);
+  --glass-solid: #2a1846;
+  --glass-shine: rgb(255 255 255 / 0.34);
+  --glass-line: rgb(255 255 255 / 0.17);
+  --glass-ink: #ffffff;
+  --glass-muted: #ddd3ee;
+  --stroke-1: #5f3bfb;
+  --stroke-2: #ffc726;
+
+  --heading: "Urbanist Variable", system-ui, sans-serif;
+  --body: "Figtree Variable", system-ui, sans-serif;
+  --hand: "Caveat", "Bradley Hand", cursive;
+  --haiku: "Lora", Georgia, serif;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: "Caveat";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/caveat-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lora";
+  font-style: italic;
+  font-display: swap;
+  src: url("/fonts/lora-italic.woff2") format("woff2");
+}

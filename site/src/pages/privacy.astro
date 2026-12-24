@@ -1,0 +1,46 @@
+---
+/* The policy that the Chrome Web Store links to. The words are in content/privacy.md. */
+import Page from "../layouts/Page.astro";
+import { Content, frontmatter } from "../../content/privacy.md";
+import { content } from "../lib/content";
+const { title, description, updated } = frontmatter;
+---
+
+<Page {title} {description}>
+  <div class="on-field top">
+    <div class="wrap">
+      <h1>{title}</h1>
+      <p>{content.labels.updated} {updated}</p>
+    </div>
+  </div>
+  <article class="wrap"><Content /></article>
+</Page>
+
+<style>
+  .top {
+    padding-block: clamp(8rem, 13vw, 11rem) clamp(2.5rem, 5vw, 4rem);
+    background: var(--field);
+    color: var(--on-field);
+  }
+  .top p {
+    margin-top: 0.75rem;
+    color: var(--on-field-muted);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+  }
+  article {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  article :global(:is(p, h2)) {
+    max-width: 40rem;
+  }
+  article :global(h2) {
+    margin: 2.25rem 0 0.5rem;
+    font-size: 1.5rem;
+  }
+  article :global(a) {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+</style>

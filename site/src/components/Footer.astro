@@ -1,0 +1,61 @@
+---
+import { content } from "../lib/content";
+import Logo from "./Logo.astro";
+import StoreButton from "./StoreButton.astro";
+const { footer, links } = content;
+---
+
+<footer class="on-field">
+  <div class="wrap">
+    <p class="haiku">{footer.haiku.map((line) => <span>{line}</span>)}</p>
+    <StoreButton />
+    <div class="end">
+      <Logo />
+      <p>
+        {links.article && <a href={links.article}>{footer.article}</a>}
+        {links.source && <a href={links.source}>{footer.source}</a>}
+        <a href="/privacy/">{footer.privacy}</a>
+        <a href={links.author}>{footer.madeBy}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-top: clamp(5rem, 10vw, 9rem);
+    padding-block: clamp(4rem, 9vw, 7.5rem) 2rem;
+    background: var(--field);
+    color: var(--on-field);
+  }
+  .haiku {
+    margin-bottom: 2.5rem;
+    font: italic clamp(1.6rem, 0.9rem + 3vw, 3.25rem) / 1.35 var(--haiku);
+  }
+  .haiku span {
+    display: block;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+    color: var(--on-field-muted);
+  }
+  .end :global(svg) {
+    height: 1.375rem;
+  }
+  .end p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+  a {
+    text-underline-offset: 0.25em;
+  }
+  a:hover {
+    color: var(--on-field);
+  }
+</style>

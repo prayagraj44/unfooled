@@ -1,0 +1,214 @@
+---
+/*
+ * The made-up product page inside the demo frame. It carries one of each trick the extension knows,
+ * worded so that its own detectors find them. The scripts at the end load the unchanged extension.
+ */
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Example shop</title>
+    <link rel="stylesheet" href="/demo/extension/honest-price.css" />
+    <link rel="stylesheet" href="/demo/extension/tricks.css" />
+    <link rel="stylesheet" href="/demo/extension/notes.css" />
+    <style is:inline>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        padding-bottom: 28px;
+        background: #fff;
+        color: #1f2328;
+        font: 16px/1.5 Arial, Helvetica, sans-serif;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 28px;
+        border-bottom: 1px solid #dfe3e8;
+        font-weight: 700;
+      }
+      header span:last-child {
+        font-weight: 400;
+      }
+      /* Floats, not grid: the extension moves notes to the end of a grid, away from their marks. */
+      main {
+        display: flow-root;
+        padding: 28px 28px 0;
+      }
+      .side {
+        float: left;
+        width: 38%;
+      }
+      .info {
+        margin-left: calc(38% + 34px);
+      }
+      .photo {
+        display: block;
+        width: 100%;
+        border-radius: 6px;
+        background: #e3ecea;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: 26px;
+        line-height: 1.2;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      p {
+        margin: 0 0 14px;
+      }
+      .deal {
+        color: #b3261e;
+        font-weight: 700;
+      }
+      .price {
+        margin-bottom: 10px;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .stock {
+        color: #b3261e;
+      }
+      label {
+        display: inline-block;
+      }
+      input {
+        width: 17px;
+        height: 17px;
+        margin: 0 6px 0 0;
+        vertical-align: -3px;
+        accent-color: #17635a;
+      }
+      .buy {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        margin: 20px 0 14px;
+        padding: 13px;
+        border: 0;
+        border-radius: 6px;
+        background: #17635a;
+        color: #fff;
+        font: 700 16px Arial, Helvetica, sans-serif;
+      }
+      .plus {
+        padding: 16px 18px;
+        border: 1px solid #dfe3e8;
+        border-radius: 6px;
+      }
+      .plus p:last-child {
+        margin: 0;
+      }
+      .no {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #17635a;
+        font: 15px Arial, Helvetica, sans-serif;
+        text-align: left;
+        text-decoration: underline;
+      }
+      .more {
+        padding: 28px 28px 0;
+      }
+      .item {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 18px;
+        align-items: center;
+      }
+      .item p {
+        margin: 0;
+      }
+      .item small {
+        color: #5c6670;
+        font-size: 14px;
+      }
+      @media (max-width: 620px) {
+        header {
+          padding-inline: 18px;
+        }
+        main {
+          padding: 18px 18px 0;
+        }
+        .side {
+          float: none;
+          width: auto;
+          margin-bottom: 20px;
+        }
+        .info {
+          margin-left: 0;
+        }
+        .photo {
+          aspect-ratio: 16 / 10;
+        }
+        .more {
+          padding-inline: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><span>Example shop</span><span>Basket (0)</span></header>
+    <main>
+      <div class="side">
+        <svg class="photo" viewBox="0 0 320 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A brass desk lamp">
+          <path fill="#c9d8d4" d="M0 306h320v74H0z"></path>
+          <path fill="#f7efc9" d="M92 166 34 306h196l-46-94z"></path>
+          <ellipse cx="206" cy="308" rx="58" ry="11" fill="#8f6b1e"></ellipse>
+          <ellipse cx="206" cy="302" rx="58" ry="11" fill="#c7982f"></ellipse>
+          <path fill="none" stroke="#c7982f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" d="M206 300 252 190 160 112"></path>
+          <circle cx="252" cy="190" r="10" fill="#8f6b1e"></circle>
+          <path fill="#17635a" d="M176 98c-34-22-82 8-88 66l98 50c30-36 26-92-10-116z"></path>
+          <path fill="#fff6cf" d="M88 164l98 50c-16 14-94-24-98-50z"></path>
+          <circle cx="166" cy="104" r="9" fill="#c7982f"></circle>
+        </svg>
+      </div>
+      <div class="info">
+        <h1>Brass desk lamp</h1>
+        <p class="deal"><span>Deal ends in 02:13:08</span></p>
+        <div class="price"><span>₹6,499</span></div>
+        <p><span>Pay ₹6,499 or ₹599/month for 12 months</span></p>
+        <p class="stock"><span>Only 2 left</span></p>
+        <p><span>23 people are viewing this</span></p>
+        <p><label><input type="checkbox" checked />Add a 1-year protection plan, ₹499</label></p>
+        <button type="button" class="buy">Add to cart</button>
+        <p><span>Platform fee applies</span></p>
+        <div class="plus">
+          <h2>Get free delivery with Plus</h2>
+          <p><span>Free trial for 30 days, then ₹199 per month</span></p>
+          <p><button type="button" class="no">No thanks, I like paying for delivery</button></p>
+        </div>
+      </div>
+    </main>
+    <section class="more">
+      <h2>You may also like</h2>
+      <div class="item">
+        <svg class="photo" viewBox="0 0 96 96" aria-hidden="true">
+          <path fill="#c7982f" d="M22 78h52v6H22zM45 46h6v34h-6z"></path>
+          <path fill="#b3512f" d="M30 18h36l12 32H18z"></path>
+        </svg>
+        <div>
+          <p><small><span>Sponsored</span></small></p>
+          <p>Bedside lamp</p>
+          <p><span>₹1,999</span></p>
+        </div>
+      </div>
+    </section>
+    <script is:inline src="/demo/shim.js"></script>
+    <script is:inline src="/demo/extension/content.js"></script>
+  </body>
+</html>

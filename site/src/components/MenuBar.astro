@@ -1,0 +1,106 @@
+---
+import { content } from "../lib/content";
+import Logo from "./Logo.astro";
+const { nav, labels } = content;
+// On the home page the links scroll. From any other page they go there first.
+const home = Astro.url.pathname === "/" ? "" : "/";
+---
+
+<header class="wrap bar glass on-field">
+  <a class="logo" href={`${home}#top`}><Logo /></a>
+  <nav>
+    <a href={`${home}#demo`}>{nav.demo}</a>
+    <a href={`${home}#limits`}>{nav.limits}</a>
+    <a href={`${home}#data`}>{nav.data}</a>
+  </nav>
+  <button type="button" id="theme" aria-label={labels.theme}>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+      ><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle><path
+        d="M12 4a8 8 0 0 1 0 16z"
+        fill="currentColor"></path></svg
+    >
+  </button>
+</header>
+
+<style>
+  .bar {
+    --dim: 0.42; /* passes over white, so it dims more to keep its text readable */
+    --glass: rgb(38 20 66 / 0.56);
+    position: fixed;
+    z-index: 3;
+    inset: 0.75rem 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0.4rem 1rem 0.4rem 1.4rem;
+    border-radius: 2rem;
+  }
+  /* It draws in while the visitor reads on, and opens up again on the way back. See motion.ts. */
+  @media (min-width: 62.01rem) {
+    .bar,
+    .logo :global(svg) {
+      transition: 0.6s var(--ease);
+      transition-property: width, height, padding;
+    }
+    .bar.compact {
+      width: 37rem;
+      padding-block: 0;
+    }
+    .compact .logo :global(svg) {
+      height: 1.25rem;
+    }
+  }
+  .logo {
+    margin-right: auto;
+  }
+  .logo :global(svg) {
+    display: block;
+    height: 1.5rem;
+  }
+  nav {
+    display: flex;
+    gap: 1.75rem;
+  }
+  nav a {
+    color: var(--glass-muted);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.35s var(--ease);
+  }
+  nav a:hover {
+    color: var(--glass-ink);
+    background-size: 100% 1px;
+  }
+  #theme {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--glass-muted);
+    cursor: pointer;
+  }
+  #theme:hover {
+    color: var(--glass-ink);
+  }
+  #theme svg {
+    transition: rotate 0.5s var(--ease);
+  }
+  :global([data-theme="dark"]) #theme svg {
+    rotate: 180deg;
+  }
+  /* On small screens only the demo's switch follows along, not two bars. */
+  @media (max-width: 62rem) {
+    .bar {
+      position: absolute;
+    }
+  }
+  @media (max-width: 44rem) {
+    nav {
+      display: none;
+    }
+  }
+</style>

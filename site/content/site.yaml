@@ -1,0 +1,233 @@
+# Every word, link and switch on unfooled.prayag.me.
+# Change it here, run `npm run build`, upload dist/.
+
+seo:
+  title: "Unfooled: see through shopping tricks"
+  description: "A free Chrome extension that shows ₹24,999 as ₹25,000 and marks countdowns, low-stock claims, extra fees and other pressure on shopping pages."
+
+links:
+  # Paste the Chrome Web Store address here once the listing is live. The button turns into a link.
+  store: ""
+  # Address of the article on prayag.me. Hidden while empty.
+  article: ""
+  # Public GitHub repo. Hidden while empty.
+  source: ""
+  author: "https://prayag.me"
+  # GoatCounter, shared with prayag.me. This site's visits are listed under unfooled.prayag.me/.
+  # Empty turns counting off. Then also change data.text below and "This website" in privacy.md.
+  counter: "https://prayag44.goatcounter.com/count"
+
+button:
+  soon: "Coming soon to Chrome"
+  live: "Add to Chrome"
+
+nav:
+  demo: "Try it"
+  limits: "Where it stops"
+  data: "Your data"
+
+hero:
+  listed: "₹24,999"
+  joiner: "is really"
+  honest: "₹25,000."
+  note: "It’s just ₹1 less."
+  intro: "Unfooled is a free Chrome extension for people who shop online. It shows prices as the round number they are, and marks the countdowns, low-stock claims and added fees around them."
+  price: "Free to use"
+  try: "Try it on the page below"
+
+demo:
+  title: "One product page, with and without Unfooled"
+  caption: "The shop and the lamp are made up. The marks and notes come from the extension itself, running on this page."
+  frame: "Example product page"
+  switch: "Unfooled on this page"
+  "off": "Off. This is what the shop shows you."
+  # {prices} and {tricks} are filled in from what the extension reports.
+  "on": "Prices rounded: {prices}. Tricks marked: {tricks}."
+  listTitle: "What it looks for"
+  fixed: "Fixed"
+  marked: "Marked"
+
+# Ids, names, examples and reasons as in the extension's own panel.
+patterns:
+  - { id: honestPrice, name: "99-style prices", example: "19.99 instead of 20", why: "Looks cheaper than it is", fixed: true }
+  - { id: instalments, name: "EMI and instalments", example: "“₹1,999/month”", why: "Hides the full amount" }
+  - { id: urgency, name: "Rush", example: "“Ends in 02:13”", why: "Rushes you past comparing" }
+  - { id: scarcity, name: "Low stock", example: "“Only 2 left”", why: "Fear of missing out sells" }
+  - { id: fee, name: "Extra fee", example: "“Convenience fee”", why: "The real total comes late" }
+  - { id: preticked, name: "Pre-ticked extra", example: "Untick it in one tap", why: "Adds cost you didn’t pick" }
+  - { id: renewal, name: "Auto-renewal", example: "“Renews by itself”", why: "Charges you if you forget" }
+  - { id: sponsored, name: "Paid spot", example: "“Sponsored”", why: "An ad dressed as a result" }
+  - { id: crowd, name: "Crowd pressure", example: "“23 viewing now”", why: "Others’ choices push yours" }
+  - { id: guilt, name: "Guilt trip", example: "“No, I hate saving”", why: "Makes saying no feel bad" }
+
+# One picture of a made-up item page with the extension on, in public/item/. Phones get the narrow one.
+item:
+  title: "A full item page, with Unfooled on"
+  alt: "A made-up shop page for a bicycle cover. ₹1,569 is struck through beside ₹1,570, both by the title and by the Add to cart button. “EMI starts at ₹55” is marked, with the note: Small number, long bill. Check the full amount."
+  wide: { width: 2200, height: 974 }
+  narrow: { width: 800, height: 2276 }
+  points:
+    - title: "Every copy of the price"
+      text: "₹1,569 reads as ₹1,570 by the title and again beside the button. One note says how small the gap is."
+    - title: "EMI without a total"
+      text: "When a shop says how many months, Unfooled adds them up. When it says only “starts at ₹55”, the note asks you to check."
+    - title: "The rest stays as it was"
+      text: "The M.R.P. is already crossed out by the shop, so it is left alone. So are cashback and bank offers."
+  # Everything below is from real shop pages, cropped or covered so that no shop, bank or brand name shows.
+  real:
+    - title: "On a real shop"
+      text: "Three pieces of one phone’s page, with the names left out."
+      shots:
+        - image: "real-price.webp"
+          width: 683
+          height: 149
+          text: "The price reads as ₹72,000. The old one stays beside it, crossed out."
+          alt: "₹71,999 is struck through beside ₹72,000, with the note: ₹71,999 is just ₹1 less. The M.R.P. of ₹89,900 is crossed out by the shop."
+        - image: "real-fee.webp"
+          width: 462
+          height: 141
+          text: "A ₹199 service fee on top of the price."
+          alt: "+₹199 service fee is marked, with the note: Extra fee. Check the final total."
+        - image: "real-emi.webp"
+          width: 299
+          height: 228
+          text: "An offer to save on EMI interest, marked before you open it."
+          alt: "An offer titled No Cost EMI. The line up to ₹3,439.28 EMI interest savings on select credit cards is marked."
+    # "UPI" is covered in grey in real-cash.webp, as a payment brand.
+    - title: "At the payment step"
+      text: "Two pieces of a real shop’s payment page."
+      shots:
+        - image: "real-summary.webp"
+          width: 558
+          height: 220
+          text: "A marketplace fee sits just above the order total."
+          alt: "An order summary with items, delivery, marketplace fee and order total. Marketplace fee is marked, with the note: Extra fee. Check the final total."
+        - image: "real-cash.webp"
+          width: 649
+          height: 140
+          text: "Paying cash on delivery adds ₹29."
+          alt: "The Cash on Delivery option. The line A convenience fee of ₹29 will apply is marked."
+  emi:
+    - image: "emi-plan.webp"
+      title: "“No Cost” EMI, plus a ₹299 fee"
+      text: "This plan is from a real shop, with the names left out. The interest comes back as a discount, but the bank still charges a processing fee. Unfooled marks that line, so you see it before you pick the plan."
+      alt: "A table titled No Cost EMI Plans: ₹523 for 3 months, interest ₹46, discount ₹46, total cost ₹1,569 shown as ₹1,570. The line below it, Processing Fee of ₹299 by Bank, is marked."
+      width: 816
+      height: 382
+    # Bank names and logos are covered in grey, in the picture itself.
+    - image: "emi-fees.webp"
+      title: "The fee depends on the bank"
+      text: "In this list from a real shop, one bank asks ₹720 for an EMI plan while others ask ₹99 or ₹199. Unfooled marks each fee. The grey bars cover the banks’ names."
+      alt: "Five EMI plans with the bank names covered in grey. The marked processing fees are ₹199, ₹99, ₹199, ₹720 and ₹99. A note reads: Small number, long bill. Check the full amount."
+      width: 775
+      height: 636
+
+# Pictures of the extension's own panel, in public/panel/. Retake them when the panel changes.
+panel:
+  title: "What it found, one click away"
+  previous: "Previous screens"
+  next: "More screens"
+  text: "Click the Unfooled icon in Chrome and the panel opens over the page. Each kind of trick has its own count and its own switch."
+  shots:
+    - image: "product.webp"
+      width: 640
+      height: 1614
+      title: "One product"
+      text: "The example shop above: two prices rounded, nine tricks marked."
+      alt: "The Unfooled panel: 2 prices made honest, 9 tricks highlighted. Below is a list of ten kinds of trick, each with a count and a switch."
+    - image: "busy-page.webp"
+      width: 640
+      height: 1600
+      title: "A page full of offers"
+      text: "A made-up page of 50 products, built to be busy."
+      alt: "The Unfooled panel: 50 prices made honest, 53 tricks highlighted. Rush was found 32 times and paid spots 21 times."
+    - image: "price-options.webp"
+      width: 640
+      height: 2118
+      title: "Price options"
+      text: "Show the old price beside the new one, or not. Round every price if you like."
+      alt: "The Unfooled panel with the price options open: show prices as old and new or only new, round every price, and round up to the next 10, 50, 100, 500 or 1,000."
+    - image: "prices-only.webp"
+      width: 640
+      height: 1596
+      title: "Only prices"
+      text: "A page with 99-style prices and no other tricks."
+      alt: "The Unfooled panel: 4 prices made honest on lampshop.example."
+    - image: "nothing-found.webp"
+      width: 640
+      height: 1594
+      title: "Nothing found"
+      text: "A shop page with no tricks on it that Unfooled knows."
+      alt: "The Unfooled panel: No tricks found here. Watching lampshop.example."
+    - image: "payment-page.webp"
+      width: 640
+      height: 1594
+      title: "Payment page"
+      text: "Prices stay exactly as the shop wrote them."
+      alt: "The Unfooled panel: Exact prices here, so you see what you pay."
+    - image: "off-here.webp"
+      width: 640
+      height: 324
+      title: "Off on this site"
+      text: "Where it sees no shop, it stays off. You can switch it on yourself."
+      alt: "The Unfooled panel, switched off: Off on this site, garden.example."
+    - image: "paused.webp"
+      width: 640
+      height: 324
+      title: "Paused"
+      text: "One press stops it on every site. One press brings it back."
+      alt: "The Unfooled panel, switched off: Paused everywhere. Turn on to resume."
+    - image: "open-shop.webp"
+      width: 640
+      height: 418
+      title: "Not running yet"
+      text: "For new tabs, and pages opened before you installed it."
+      alt: "The Unfooled popup: Open a shopping site. Already there? Reload the page. Below is a Reload page button."
+    - image: "cannot-run.webp"
+      width: 640
+      height: 324
+      title: "Can’t run here"
+      text: "Chrome keeps extensions off some pages, such as its own."
+      alt: "The Unfooled popup: Can’t run on this page. Open a shopping site instead."
+
+limits:
+  title: "Where it stops"
+  items:
+    - title: "You still pay the listed price"
+      text: "The round number changes how a price reads. It doesn’t change what the shop charges."
+    - title: "It doesn’t call a shop a liar"
+      text: "A page can’t prove that “only 2 left” is false. The note names the pressure and leaves the rest to you."
+    - title: "It won’t touch your basket by itself"
+      text: "A pre-ticked extra gets an “Untick it” button. Nothing changes until you press it."
+    - title: "Payment pages keep exact prices"
+      text: "What you are about to pay is shown as the shop wrote it. Extra fees are still marked."
+    - title: "It leaves other sites alone"
+      text: "It looks for signs of a shop, such as a cart or a buy button, so bank balances and emails stay as they are. You can switch it on or off for each site."
+
+data:
+  title: "Nothing leaves your browser"
+  text:
+    - "The extension has no account and no tracking, and it makes no network requests. Your settings are saved on your own computer."
+    - "Chrome will tell you that it can read the sites you visit. It has to read a page to find the prices on it."
+    - "This website is separate. It counts visits with GoatCounter, without cookies."
+
+status:
+  title: "Where it stands"
+  rows:
+    - ["Version", "0.13.1"]
+    - ["Price", "Free"]
+    - ["Works in", "Chrome 123 or newer, on a computer"]
+    - ["Prices", "₹, $, €, £ and other currencies"]
+    - ["Tricks", "English wording only for now"]
+
+footer:
+  haiku: ["One small coin held back", "makes the mountain look a hill.", "Walk with open eyes."]
+  madeBy: "Made by Prayag"
+  article: "Why I built it"
+  source: "Source on GitHub"
+  privacy: "Privacy policy"
+
+labels:
+  skip: "Skip to the content"
+  updated: "Last updated"
+  theme: "Switch between light and dark"

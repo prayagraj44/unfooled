@@ -1,0 +1,87 @@
+---
+/* What it leaves alone, what it knows about you, and how finished it is. */
+import { content } from "../lib/content";
+const { limits, data, status } = content;
+---
+
+<div class="details">
+<section id="limits" class="wrap limits">
+  <h2>{limits.title}</h2>
+  <ul>
+    {
+      limits.items.map(({ title, text }) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<section id="data" class="wrap data">
+  <h2><span>{data.title}</span></h2>
+  <div>{data.text.map((text) => <p>{text}</p>)}</div>
+</section>
+
+<section class="wrap status">
+  <h2>{status.title}</h2>
+  <dl>
+    {
+      status.rows.map(([name, value]) => (
+        <div>
+          <dt>{name}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+</div>
+
+<style>
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.75rem 4rem;
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+  }
+  li,
+  dl div {
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  li:first-child,
+  dl div:first-child {
+    padding-top: 0;
+    border: 0;
+  }
+  li p,
+  .data p {
+    max-width: 38rem;
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+  .data p + p {
+    margin-top: 1rem;
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    font-weight: 550;
+  }
+  @media (max-width: 50rem) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    dl div {
+      grid-template-columns: 7.5rem 1fr;
+    }
+  }
+</style>

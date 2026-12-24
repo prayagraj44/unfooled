@@ -1,0 +1,145 @@
+---
+import { content } from "../lib/content";
+import StoreButton from "./StoreButton.astro";
+const { hero } = content;
+---
+
+<section class="hero on-field">
+  <div class="wrap intro">
+    <h1>
+      <span class="listed">{hero.listed}</span>{" "}{hero.joiner}{" "}
+      <span class="line"><span class="honest">{hero.honest}</span></span>
+    </h1>
+    <p class="note">
+      <svg viewBox="0 0 20 20" aria-hidden="true"
+        ><path d="M18.5 17C10 19.5 4.6 13.5 6.4 3.6M2.4 7.8L6.5 3L10.6 7.2"></path></svg
+      >{hero.note}
+    </p>
+    <div class="about">
+      <p>{hero.intro}</p>
+      <div class="actions">
+        <StoreButton />
+        <span class="price">{hero.price}</span>
+        <a href="#demo">{hero.try}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-bottom: 3.5rem;
+    background: var(--field);
+    color: var(--on-field);
+  }
+  .intro {
+    --size: clamp(2.5rem, 0.4rem + 9.4vw, 7.75rem);
+    padding-top: clamp(8rem, 13vw, 11rem); /* clears the floating menu bar */
+  }
+  h1 {
+    font-size: var(--size);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: wrap;
+  }
+  /* The same line and stroke that the extension draws on a shop page. */
+  .listed {
+    position: relative;
+    color: var(--on-field-muted);
+    white-space: nowrap;
+  }
+  .listed::after {
+    content: "";
+    position: absolute;
+    inset: 54% -0.04em auto;
+    height: 0.05em;
+    background: currentColor;
+    transform-origin: 0 50%;
+    animation: strike 0.5s 0.35s var(--ease) backwards;
+  }
+  .line {
+    display: block;
+    margin-top: 0.12em;
+  }
+  .honest {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+    margin-left: 0.2em;
+    color: var(--on-mark);
+    white-space: nowrap;
+  }
+  .honest::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -0.02em -0.55em -0.04em -0.2em;
+    background: var(--fixed);
+    mask: url("/brush-medium.svg") 0 0 / 100% 100% no-repeat;
+    transform: rotate(-0.6deg);
+    animation: paint 0.8s 0.7s var(--ease) backwards;
+  }
+  .note {
+    width: fit-content;
+    margin: -1.9em 0 0 calc(var(--size) * 4.6); /* beside the end of the brush stroke */
+    color: var(--fixed);
+    font: 700 clamp(1.6rem, 1.2rem + 1.4vw, 2.25rem) / 1.1 var(--hand);
+    rotate: -1.5deg;
+    animation: appear 0.6s 1.3s ease-out backwards;
+  }
+  .note svg {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .about {
+    max-width: 41rem;
+    margin-top: clamp(1.5rem, 4vw, 3.25rem);
+  }
+  .about p {
+    font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+    line-height: 1.6;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.75rem;
+  }
+  .price {
+    font-weight: 650;
+  }
+  .actions > a:last-child {
+    text-underline-offset: 0.25em;
+  }
+  @keyframes strike {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes paint {
+    from {
+      clip-path: inset(-10% 100% -10% 0);
+    }
+    to {
+      clip-path: inset(-10% -5% -10% 0);
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 44rem) {
+    .note {
+      margin: 0.9rem 0 0;
+    }
+  }
+</style>

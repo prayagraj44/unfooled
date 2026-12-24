@@ -1,0 +1,23 @@
+---
+import Page from "../layouts/Page.astro";
+import Hero from "../components/Hero.astro";
+import Demo from "../components/Demo.astro";
+import Item from "../components/Item.astro";
+import Panel from "../components/Panel.astro";
+import Details from "../components/Details.astro";
+import { content } from "../lib/content";
+const { title, description } = content.seo;
+---
+
+<Page {title} {description}>
+  <Hero />
+  <Demo />
+  <Item />
+  <Panel />
+  <Details />
+</Page>
+
+<script>
+  import "lenis/dist/lenis.css";
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) void import("../scripts/motion");
+</script>

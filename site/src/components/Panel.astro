@@ -1,0 +1,148 @@
+---
+/* Every state of the extension's own panel, in one strip that scrolls sideways. */
+import { content } from "../lib/content";
+const { title, text, previous, next, shots } = content.panel;
+---
+
+<section id="panel" class="panels">
+  <div class="wrap top">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="steps" hidden>
+      <button type="button" data-step="-1" aria-label={previous}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+      <button type="button" data-step="1" aria-label={next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+    </div>
+  </div>
+  <ul>
+    {
+      shots.map((shot) => (
+        <li class:list={{ short: shot.height < shot.width }}>
+          <figure>
+            <figcaption>
+              <strong>{shot.title}</strong>
+              <span>{shot.text}</span>
+            </figcaption>
+            <img
+              src={`/panel/${shot.image}`}
+              width={shot.width}
+              height={shot.height}
+              alt={shot.alt}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script src="../scripts/strip.ts"></script>
+
+<style>
+  section {
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem;
+  }
+  .top p {
+    max-width: 38rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+  }
+  .steps:not([hidden]) {
+    display: flex;
+    gap: 0.5rem;
+  }
+  button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  /* A phone has a thumb for this. */
+  @media (max-width: 44rem) {
+    .steps:not([hidden]) {
+      display: none;
+    }
+  }
+  button:first-child svg {
+    transform: scaleX(-1);
+  }
+  button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* The strip reaches both edges of the window, and its first picture lines up with the text. */
+  ul {
+    --side: max(1.25rem, (100% - 74rem) / 2);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto 1fr;
+    grid-auto-columns: min(76vw, 20rem);
+    justify-content: start;
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    margin-top: 1rem;
+    padding: 1rem var(--side) 2.75rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  li {
+    grid-row: span 2;
+    scroll-snap-align: start;
+  }
+  /* Two short panels share a column. */
+  .short {
+    grid-row: span 1;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 14px 26px rgb(8 2 18 / 0.28));
+  }
+  figcaption {
+    min-height: 5.2rem; /* three lines, so that the pictures start level */
+    margin-bottom: 1.25rem;
+  }
+  strong,
+  figcaption span {
+    display: block;
+  }
+  strong {
+    font-weight: 650;
+  }
+  figcaption span {
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ul {
+      scroll-behavior: auto;
+    }
+  }
+</style>

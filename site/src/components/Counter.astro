@@ -1,0 +1,30 @@
+---
+/*
+ * Counts visits with GoatCounter, without cookies. The host goes in front of each path, because
+ * prayag.me counts into the same account. The example shop is not counted.
+ */
+import { content } from "../lib/content";
+const { counter } = content.links;
+const host = Astro.site!.host;
+---
+
+{
+  counter && (
+    <Fragment>
+      <script is:inline define:vars={{ host }}>
+        window.goatcounter = {
+          no_onload: location.host !== host,
+          path: (path) => location.host + path,
+        };
+      </script>
+      <script
+        is:inline
+        async
+        data-goatcounter={counter}
+        src="https://gc.zgo.at/count.v5.js"
+        crossorigin="anonymous"
+        integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"
+      />
+    </Fragment>
+  )
+}

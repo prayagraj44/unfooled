@@ -1,0 +1,140 @@
+---
+/* A crowded item page with the extension on: the price twice, an EMI line and its offers. Then pieces of real shops. */
+import { content } from "../lib/content";
+const { title, alt, wide, narrow, points, real, emi } = content.item;
+---
+
+<section id="item" class="wrap item">
+  <h2>{title}</h2>
+  <picture>
+    <source media="(max-width: 44rem)" srcset="/item/narrow.webp" {...narrow} />
+    <img src="/item/wide.webp" {...wide} {alt} loading="lazy" decoding="async" />
+  </picture>
+  <ul>
+    {
+      points.map((point) => (
+        <li>
+          <h3>{point.title}</h3>
+          <p>{point.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  {
+    real.map(({ title, text, shots }) => (
+      <div class="real">
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <div class="shots">
+          {shots.map(({ image, width, height, text, alt }) => (
+            <figure>
+              <div class="card">
+                <img src={`/item/${image}`} {width} {height} {alt} style={`--natural: ${width / 2}px`} loading="lazy" decoding="async" />
+              </div>
+              <figcaption>{text}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+  {
+    emi.map(({ image, width, height, title, text, alt }) => (
+      <div class="emi">
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+        <img src={`/item/${image}`} {width} {height} {alt} loading="lazy" decoding="async" />
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  section {
+    padding-top: clamp(4.5rem, 9vw, 8rem);
+  }
+  picture {
+    display: block;
+    margin-top: 2.25rem;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  picture img,
+  .emi img,
+  .card {
+    border-radius: 1.375rem;
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 18px 44px rgb(8 2 18 / 0.16);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 2.5rem;
+    margin-top: 2.25rem;
+  }
+  p,
+  figcaption {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+  .real {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 1.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .shots:not(:has(> :nth-child(3))) {
+    grid-template-columns: 1fr 1fr;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+  /* White like the shop's page, so the pieces sit on it without an edge. */
+  .card {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 1.25rem;
+    background: #fff;
+  }
+  .card img {
+    max-width: calc(var(--natural) * 1.1); /* all pieces at the same scale */
+    border-radius: 0.5rem;
+  }
+  figcaption {
+    margin-top: 1rem;
+    min-height: 2lh; /* two lines, so the cards end level */
+  }
+  .emi {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 1.75rem 4rem;
+    align-items: center;
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+  .emi img {
+    padding: 0.75rem;
+    background: #fff;
+  }
+  @media (max-width: 50rem) {
+    .emi,
+    .item .real .shots,
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    figcaption {
+      min-height: 0;
+    }
+  }
+</style>
